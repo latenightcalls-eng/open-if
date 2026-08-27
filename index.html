@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just In Case</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14100E;
+    --card: #1E1815;
+    --line: #332A24;
+    --gold: #C9A063;
+    --gold-soft: #3A2F24;
+    --ink: #F2EAE0;
+    --ink-soft: #948577;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 68svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 28px;
+  }
+
+  .hero .mark {
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 22px;
+  }
+
+  .hero .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(30px, 8.5vw, 42px);
+    line-height: 1.25;
+    max-width: 340px;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+  }
+
+  .hero p {
+    margin-top: 20px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 290px;
+    line-height: 1.65;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 30px 28px 84px;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .section-divider {
+    width: 34px;
+    height: 1px;
+    background: var(--line);
+    margin: 18px auto 38px;
+  }
+
+  /* ===== ENVELOPES ===== */
+  .envelope-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .envelope {
+    background: var(--card);
+    border-radius: 4px;
+    padding: 22px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .envelope:active { transform: scale(0.985); }
+  .envelope:hover { border-color: var(--gold); }
+
+  .envelope .icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .envelope .label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .envelope .hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 3px;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 50;
+  }
+
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 32px 8px 26px 28px;
+    max-width: 380px;
+    width: 100%;
+    max-height: min(560px, 85svh);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transform: translateY(16px);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-overlay.show .modal { transform: translateY(0); }
+
+  .modal .modal-mark {
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 16px;
+    flex-shrink: 0;
+  }
+
+  .modal .modal-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-right: 20px;
+    flex-shrink: 0;
+  }
+
+  .modal .modal-body {
+    overflow-y: auto;
+    padding-right: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .modal .modal-body::-webkit-scrollbar { width: 4px; }
+  .modal .modal-body::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+  .modal .modal-photo {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .modal .modal-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .modal .close-btn {
+    margin: 22px 20px 0 0;
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--ink-soft);
+    padding: 10px 28px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .modal .close-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+  }
+
+  /* ===== LOVE METER ===== */
+  .meter-card {
+    background: var(--card);
+    border-radius: 6px;
+    padding: 40px 26px;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+
+  .meter-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 46px;
+    font-weight: 500;
+    color: var(--gold);
+    transition: transform 0.15s ease;
+  }
+
+  .meter-value.pulse { transform: scale(1.1); }
+
+  .meter-bar-track {
+    width: 100%;
+    height: 2px;
+    background: var(--line);
+    margin: 24px 0 8px;
+    overflow: hidden;
+  }
+
+  .meter-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+
+  .meter-comment {
+    margin-top: 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink-soft);
+    min-height: 44px;
+    line-height: 1.5;
+  }
+
+  .meter-btn {
+    margin-top: 26px;
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .meter-btn:active { transform: scale(0.97); }
+
+  .meter-reset {
+    display: block;
+    margin: 16px auto 0;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<section class="section" id="envelopes">
+  <div class="section-title">A few things I wanted you to have.</div>
+  <div class="section-divider"></div>
+  <div class="envelope-grid" id="envelopeGrid"></div>
+</section>
+
+<section class="section" id="meter">
+  <div class="section-title">The Love-o-Meter</div>
+  <div class="section-divider"></div>
+  <div class="meter-card">
+    <div class="meter-value" id="meterValue">0%</div>
+    <div class="meter-bar-track">
+      <div class="meter-bar-fill" id="meterFill"></div>
+    </div>
+    <div class="meter-comment" id="meterComment">tap below to begin measuring</div>
+    <button class="meter-btn" id="meterBtn">Tap to add affection</button>
+    <button class="meter-reset" id="meterReset">start over</button>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-mark"></div>
+    <div class="modal-label" id="modalLabel"></div>
+    <div class="modal-body">
+      <div class="modal-text" id="modalText"></div>
+    </div>
+    <button class="close-btn" id="modalClose">Close</button>
+  </div>
+</div>
+
+<script>
+  // ====== EDIT HERE: envelope contents ======
+  const envelopes = [
+    {
+      label: "Open if you miss me",
+      icon: "✦",
+      image: "stif.jpeg",
+      text: [
+        "If you miss me, then congratulations, I guess. You've officially caught the disease. There's no cure, unfortunately. I checked.",
+        "But if you really miss me, just remember that somewhere out there, I'm probably thinking about you too. Maybe not at the exact same moment, because my brain is usually occupied with seventeen different things at once, but you do cross my mind more often than I'd probably admit out loud.",
+        "And if you're wondering whether I miss you too... I do. A little more than I should, actually.",
+        "So stay there for a bit, okay? Let me miss you properly too. And when I finally have the time, you better be ready to give me all the attention I've been missing."
+      ]
+    },
+    {
+      label: "Open if you're having a bad day",
+      icon: "✦",
+      image: "",
+      text: [
+        "Hey. I know I can't magically fix whatever made today suck, but I hope you know you don't have to pretend you're okay around me.",
+        "You're allowed to have shitty days. You're allowed to be tired, annoyed, overwhelmed, quiet, or just completely done with everything. You don't have to be fun for me all the time. You can just exist.",
+        "Get some water. Eat something. Put your phone down for a while if you need to. Take a stupidly long shower. Sleep if your brain is being an asshole.",
+        "And if none of that works, come bother me. I might not always have the right words, and I might reply embarrassingly late sometimes, but I'd still rather hear you complain for twenty paragraphs than have you convince yourself that you have to deal with everything alone.",
+        "Tomorrow can deal with tomorrow. For today, just make it through. I'm proud of you for getting this far."
+      ]
+    },
+    {
+      label: "Open if you need to laugh",
+      icon: "✦",
+      image: "silly.jpeg",
+      text: [
+        "Okay, emergency protocol. First: put your serious face away. Second: imagine me confidently walking into a room, tripping over absolutely nothing, looking around to see if anyone noticed, and then continuing like it was part of the plan. Third: congratulations. You are now legally obligated to laugh.",
+        "If that didn't work, imagine me trying to flirt with you in real life and immediately forgetting every English word I've ever learned. 'Hey, you're really-' system error. '...nice.' Romance is alive and well.",
+        "And if you're STILL not laughing, then I have one final weapon: You fell for me. Literally. Out of all the people in this world, you looked at me and went, 'yeah. That one. I want that one.'",
+        "Honestly? Skill issue. But hey, at least your taste is objectively questionable in the best way possible."
+      ]
+    },
+    {
+      label: "Open if you need reassurance",
+      icon: "✦",
+      image: "um.jpeg",
+      text: [
+        "Come here for a second. You don't have to question whether I meant what I said. I did.",
+        "You're not annoying me. You're not a burden. You're not taking up space you weren't invited into. And if I take a while to reply, please don't let the silence make up a story that I never told you. Sometimes I'm just busy. Sometimes I'm tired. Sometimes my brain is completely elsewhere. None of that automatically means I care about you any less.",
+        "I'm not expecting you to be perfect either. You don't have to constantly be funny, interesting, attractive, or whatever version of yourself you think I'd like most. I like you as you are. Even the annoying parts. Actually, especially the annoying parts.",
+        "So breathe. You're okay. We're okay. And yes, I'm still here."
+      ]
+    },
+    {
+      label: "Open if you're curious what I'm thinking",
+      icon: "✦",
+      image: "xoxo.jpeg",
+      text: [
+        "You really wanna know? Sometimes I think about how funny it is that you used to hide all of this behind jokes and random reels, and now I can't look at some of those messages the same way anymore.",
+        "Sometimes I catch myself wondering what you're doing. Sometimes I see something stupid and immediately think, 'he'd probably send this to me.' Sometimes I reread something you said and smile like an idiot.",
+        "And sometimes, when I'm finally alone and my brain isn't busy with everything else, I wonder what this could actually become. I don't have some grand answer. I'm still figuring it out.",
+        "But if you're asking whether you've been on my mind lately... yeah. You have. Probably more than I expected.",
+        "And if you're asking what I'm thinking right now? I'm thinking that you're probably smiling while reading this. And if you are, damn. You're cute."
+      ]
+    },
+  ];
+
+  const grid = document.getElementById('envelopeGrid');
+  const overlay = document.getElementById('modalOverlay');
+  const modalLabel = document.getElementById('modalLabel');
+  const modalText = document.getElementById('modalText');
+
+  envelopes.forEach((env) => {
+    const card = document.createElement('div');
+    card.className = 'envelope';
+    card.innerHTML = `
+      <div class="icon">${env.icon}</div>
+      <div>
+        <div class="label">${env.label}</div>
+        <div class="hint">tap to open</div>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      modalLabel.textContent = env.label;
+      const paragraphs = Array.isArray(env.text) ? env.text : [env.text];
+      const photoHtml = env.image
+        ? `<img class="modal-photo" src="${env.image}" alt="${env.label}">`
+        : '';
+      modalText.innerHTML = paragraphs.map(p => `<p style="margin-bottom:14px;">${p}</p>`).join('') + photoHtml;
+      document.querySelector('.modal-body').scrollTop = 0;
+      overlay.classList.add('show');
+    });
+    grid.appendChild(card);
+  });
+
+  document.getElementById('modalClose').addEventListener('click', () => {
+    overlay.classList.remove('show');
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('show');
+  });
+
+  // ====== EDIT HERE: love meter comments by level ======
+  const comments = [
+    { min: 0, text: "lu ga sayang gw ya? 🥺" },
+    { min: 1, text: "dikit banget? lagi lah" },
+    { min: 20, text: "kurang. setengahnya aja ga ada" },
+    { min: 40, text: "serius segini doang?" },
+    { min: 60, text: "this is 'thinking about you mid-errand' territory" },
+    { min: 80, text: "dangerously close to genuinely, seriously fond" },
+    { min: 100, text: "lu cinta banget sama gw ya. thx" },
+  ];
+
+  let loveValue = 0;
+  const meterValue = document.getElementById('meterValue');
+  const meterFill = document.getElementById('meterFill');
+  const meterComment = document.getElementById('meterComment');
+  const meterBtn = document.getElementById('meterBtn');
+  const meterReset = document.getElementById('meterReset');
+
+  function updateMeter() {
+    meterValue.textContent = loveValue + '%';
+    meterFill.style.width = loveValue + '%';
+
+    let current = comments[0];
+    for (const c of comments) {
+      if (loveValue >= c.min) current = c;
+    }
+    meterComment.textContent = current.text;
+
+    meterValue.classList.add('pulse');
+    setTimeout(() => meterValue.classList.remove('pulse'), 150);
+
+    meterBtn.textContent = loveValue >= 100
+      ? "Maxed out - tap to confirm"
+      : "Tap to add affection";
+  }
+
+  meterBtn.addEventListener('click', () => {
+    const step = Math.floor(Math.random() * 8) + 5; // +5 to +12 per tap
+    loveValue = Math.min(100, loveValue + step);
+    updateMeter();
+  });
+
+  meterReset.addEventListener('click', () => {
+    loveValue = 0;
+    updateMeter();
+  });
+
+  updateMeter();
+</script>
+
+</body>
+</html>
